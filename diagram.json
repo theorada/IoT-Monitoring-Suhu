@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "author": "Mahasiswa IoT",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp32", "top": 50, "left": 150, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -80, "left": 300, "attrs": { "humidity": "65", "temperature": "28" } },
+    { "type": "wokwi-led", "id": "led_green", "top": 200, "left": 50, "attrs": { "color": "green" } },
+    { "type": "wokwi-led", "id": "led_red", "top": 260, "left": 50, "attrs": { "color": "red" } },
+    { "type": "wokwi-buzzer", "id": "bz1", "top": 320, "left": 300, "attrs": { "volume": "0.5" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 200, "left": 100, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 260, "left": 100, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    ["esp32:D15", "dht1:SDA", "green", []],
+    ["esp32:3V3", "dht1:VCC", "red", []],
+    ["esp32:GND.1", "dht1:GND", "black", []],
+
+    ["esp32:D2", "r1:1", "green", []],
+    ["r1:2", "led_green:A", "green", []],
+    ["led_green:K", "esp32:GND.2", "black", []],
+
+    ["esp32:D4", "r2:1", "yellow", []],
+    ["r2:2", "led_red:A", "yellow", []],
+    ["led_red:K", "esp32:GND.2", "black", []],
+
+    ["esp32:D5", "bz1:1", "orange", []],
+    ["bz1:2", "esp32:GND.3", "black", []]
+  ]
+}
